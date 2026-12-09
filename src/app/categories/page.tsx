@@ -35,7 +35,12 @@ export default async function CategoriesPage() {
   let catList: CategoryItem[] = [];
 
   try {
-    catList = await client.fetch(CATEGORIES_QUERY);
+    const categories: CategoryItem[] = await client.fetch(CATEGORIES_QUERY);
+    catList = categories.filter(
+      (category) =>
+        !category.name?.toLowerCase().includes("health") &&
+        !category.slug?.toLowerCase().includes("health")
+    );
   } catch (error) {
     console.error("Error fetching categories:", error);
   }

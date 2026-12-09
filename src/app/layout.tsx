@@ -64,10 +64,15 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   // Nav fetch pe revalidate — har request pe Sanity call nahi, 1 ghanta cache
-  const navCategories = await client.fetch(
+  const navCategoriesRaw = await client.fetch(
     NAV_CATEGORIES_QUERY,
     {},
     { next: { revalidate: 3600 } }
+  );
+  const navCategories = navCategoriesRaw.filter(
+    (category: { name?: string; slug?: string }) =>
+      !category.name?.toLowerCase().includes("health") &&
+      !category.slug?.toLowerCase().includes("health")
   );
 
   return (

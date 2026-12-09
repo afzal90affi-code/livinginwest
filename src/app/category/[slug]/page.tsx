@@ -41,8 +41,19 @@ interface BlogData {
   subCat?: string;
 }
 
+function isHealthCategory(nameOrSlug: string): boolean {
+  return nameOrSlug.toLowerCase().includes("health");
+}
+
 // ===== SEO METADATA FUNCTION =====
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  if (isHealthCategory(params.slug)) {
+    return {
+      title: "Category Not Found | Living In West",
+      robots: { index: false, follow: true },
+    };
+  }
+
   const category = await getCategoryData(params.slug);
 
   if (!category) {
@@ -82,9 +93,14 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 
 // Category ka data fetch karna
 async function getCategoryData(slug: string): Promise<CategoryData | null> {
+  if (isHealthCategory(slug)) return null;
+
   const category = await client.fetch(`*[_type == "category" && slug.current == $slug][0]{
     _id, name, "slug": slug.current, emoji, description, metaTitle, metaDesc
   }`, { slug });
+  if (category && (isHealthCategory(category.name || "") || isHealthCategory(category.slug || ""))) {
+    return null;
+  }
   return category;
 }
 
@@ -155,6 +171,10 @@ function BlogCard({ blog }: { blog: BlogData }) {
 }
 
 export default async function CategoryPage({ params }: { params: { slug: string } }) {
+  if (isHealthCategory(params.slug)) {
+    permanentRedirect('/categories');
+  }
+
   if (params.slug === 'health-and-wellenss') {
     permanentRedirect('/category/health-and-wellness');
   }

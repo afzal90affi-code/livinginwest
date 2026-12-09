@@ -99,10 +99,13 @@ export default function HomeContent({
   const categories: MappedCategory[] = useMemo(() => {
     return initialCategories
       .map((c: CategoryRef): MappedCategory | null => {
+        if (c.name?.toLowerCase().includes("health")) return null;
+
         let catSlug = "";
         if (typeof c.slug === "string") catSlug = c.slug;
         else if (typeof c.slug === "object" && c.slug !== null && c.slug.current) catSlug = c.slug.current;
         else if (c.name) catSlug = c.name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+        if (catSlug.toLowerCase().includes("health")) return null;
 
         // ✅ FIX: agar slug ya name nahi hai to category skip kar do
         // (purane code me default 'category' use hota tha → duplicate URLs ban jate the)

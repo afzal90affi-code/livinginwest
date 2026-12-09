@@ -74,7 +74,11 @@ export default async function Page() {
     client.fetch(BLOGS_QUERY, {}, { next: { revalidate: 60 } }),
   ]);
 
-  const catData: CategoryData[] = catDataRaw;
+  const catData: CategoryData[] = catDataRaw.filter(
+    (category: CategoryData) =>
+      !category.name?.toLowerCase().includes("health") &&
+      !category.slug?.toLowerCase().includes("health")
+  );
   const blogData: BlogData[] = blogDataRaw;
 
   return (
