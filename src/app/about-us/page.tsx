@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Living In West | Real Estate, Cities & Lifestyle",
+  title: "About Living In West | US Cities, Cost of Living, Visas & Homes",
   description:
-    "Learn about Living In West, founded by Muhammad Afzal — an informational website covering US real estate, affordable cities, housing, relocation, construction, education, immigration, business, news, and everyday life.",
+    "Learn about Living In West, founded by Muhammad Afzal — an independent informational website covering US cities and states, cost of living, housing, visa and immigration guides, and personal finance, based on official US data.",
   alternates: {
     canonical: "https://livinginwest.com/about-us",
   },
@@ -13,93 +13,54 @@ export const metadata: Metadata = {
 
 const topics = [
   {
-    title: "Real Estate & Housing",
+    title: "Finance & Money",
     description:
-      "Explore property markets, home prices, rental trends, homeownership, housing affordability, and property developments.",
-    icon: "⌂",
-  },
-  {
-    title: "US Cities & Cost of Living",
-    description:
-      "Compare cities, neighborhoods, living expenses, transportation, local amenities, and affordable places to live.",
-    icon: "◎",
-  },
-  {
-    title: "Moving & Relocation",
-    description:
-      "Research moving costs, neighborhoods, relocation planning, and practical considerations when choosing a new home.",
-    icon: "↗",
-  },
-  {
-    title: "Construction & Development",
-    description:
-      "Learn about construction activity, infrastructure, housing projects, urban development, and growing communities.",
-    icon: "▦",
-  },
-  {
-    title: "Education & Student Life",
-    description:
-      "Explore education options, student expenses, study opportunities, and practical information about student life.",
-    icon: "▤",
-  },
-  {
-    title: "Immigration & Government",
-    description:
-      "Read informational guides about visas, immigration processes, government programs, and policy developments.",
-    icon: "◉",
-  },
-  {
-    title: "Jobs, Careers & Business",
-    description:
-      "Discover employment trends, career information, entrepreneurship, business developments, and local economies.",
-    icon: "↗",
-  },
-  {
-    title: "Finance & Everyday Expenses",
-    description:
-      "Understand household budgeting, housing expenses, taxes, saving strategies, and personal finance topics.",
+      "US economy and national data, trade and imports, companies and industry, and practical personal finance for everyday decisions.",
     icon: "$",
   },
   {
-    title: "US News & Public Affairs",
+    title: "USA Places",
     description:
-      "Follow relevant developments in government, public policy, infrastructure, communities, and everyday life.",
-    icon: "≡",
+      "City guides, cost of living breakdowns, city vs city comparisons, and state-level guides backed by housing data.",
+    icon: "◎",
   },
   {
-    title: "Travel & Destinations",
+    title: "Visa & Immigration",
     description:
-      "Discover destinations, regional highlights, travel planning ideas, and useful information for exploring new places.",
-    icon: "✳",
-  },
-  {
-    title: "Visa Information & Guides",
-    description:
-      "Learn about US visa types, application processes, required documents, and practical guidance for visitors, students, and workers.",
+      "Clear guides to US visa types, work permits, and daily life for foreign-born residents, grounded in official statistics.",
     icon: "▣",
   },
   {
-    title: "Automotive & Transportation",
+    title: "Homes & Housing",
     description:
-      "Explore vehicle information, automotive developments, transportation options, and mobility-related topics.",
-    icon: "↔",
+      "Buying, selling, and renting guidance, mortgage basics, and homeownership data across all 50 states.",
+    icon: "⌂",
   },
+];
+
+const dataSources = [
+  "U.S. Census Bureau",
+  "Bureau of Labor Statistics",
+  "HUD",
+  "U.S. Department of State",
+  "Public Housing Datasets",
 ];
 
 const roles = [
   "Founder",
-  "Software Developer",
   "Independent Research Writer",
+  "Software Developer",
 ];
 
 const focusAreas = [
   "US Cities",
-  "Housing & Real Estate",
+  "US States",
   "Cost of Living",
-  "Relocation",
-  "Education",
-  "Immigration",
-  "Business & Economy",
+  "Housing & Real Estate",
+  "Visa Guides",
+  "Immigration Data",
+  "Personal Finance",
+  "US Economy",
 ];
 
 export default function AboutUs() {
@@ -113,9 +74,9 @@ export default function AboutUs() {
             "@context": "https://schema.org",
             "@type": "Person",
             name: "Muhammad Afzal",
-            jobTitle: "Founder & Writer",
+            jobTitle: "Founder & Research Writer",
             description:
-              "Software developer, digital entrepreneur, and independent research writer. Founder of Living In West and operator of AutoBrothers.pk.",
+              "Independent research writer and software developer. Founder of Living In West, covering US cities, housing, immigration, and personal finance.",
             image: "https://livinginwest.com/afzal.jpeg",
             url: "https://livinginwest.com/about-us",
             worksFor: {
@@ -124,12 +85,12 @@ export default function AboutUs() {
               url: "https://livinginwest.com",
             },
             knowsAbout: [
-              "US Real Estate",
-              "US Housing Market",
               "US Cities",
-              "Automotive",
-              "Software Development",
-              "US Market Economics",
+              "US Housing Market",
+              "Cost of Living",
+              "US Immigration and Visas",
+              "Personal Finance",
+              "US Economy",
             ],
           }),
         }}
@@ -146,13 +107,14 @@ export default function AboutUs() {
           </p>
 
           <h1 className="mt-5 max-w-4xl text-4xl font-bold leading-tight tracking-tight text-gray-950 dark:text-white md:text-6xl">
-            Explore places. Understand opportunities. Make informed choices.
+            Explore US cities. Understand the costs. Make informed decisions.
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600 dark:text-gray-300">
-            Living In West is an informational website exploring real estate,
-            US cities, housing, relocation, education, business, government
-            developments, and the many topics that shape everyday life.
+            Living In West is an independent informational website focused on
+            the four things that matter most when building a life in the
+            United States: where to live, what it costs, how the visa process
+            works, and how to manage your money.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
@@ -180,25 +142,27 @@ export default function AboutUs() {
             Who We Are
           </p>
           <h2 className="mt-4 text-3xl font-bold leading-tight text-gray-950 dark:text-white md:text-4xl">
-            Information for a changing world.
+            One place for the numbers behind US life.
           </h2>
         </div>
 
         <div className="space-y-5 text-base leading-8 text-gray-600 dark:text-gray-300">
           <p>
-            Choosing where to live, researching a property market, planning a
-            move, or comparing education and career options often involves
-            many connected decisions.
+            Moving to a new city, renting or buying a home, applying for a
+            visa, or planning a monthly budget in the US all involve the same
+            problem: the information you need is scattered across government
+            portals, news reports, and outdated articles.
           </p>
           <p>
-            Living In West aims to make these subjects easier to explore
-            through accessible articles, practical guides, and information
-            that helps readers identify the questions they need to research.
+            Living In West brings these questions together in one place
+            through practical, research-based articles that start with
+            official data and end in plain language, so readers can identify
+            the numbers that matter to their decision.
           </p>
           <p>
-            Our primary editorial focus includes the United States, with
-            relevant coverage of other Western countries and international
-            developments where appropriate.
+            Our coverage is focused on the United States: the cities people
+            move to, the money decisions they face, the visa routes they use,
+            and the homes they live in.
           </p>
         </div>
       </section>
@@ -214,12 +178,12 @@ export default function AboutUs() {
               What We Cover
             </h2>
             <p className="mt-4 leading-7 text-gray-600 dark:text-gray-300">
-              Our articles cover a range of connected topics related to places,
-              housing, opportunities, and everyday life.
+              Living In West is organized around four core categories, so every
+              article belongs to a clear and useful place.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {topics.map((topic, index) => (
               <article
                 key={topic.title}
@@ -253,12 +217,13 @@ export default function AboutUs() {
             Our Mission
           </p>
           <h2 className="mt-5 text-3xl font-bold leading-tight">
-            Make useful information easier to understand.
+            Turn official data into decisions people can actually use.
           </h2>
           <p className="mt-5 leading-8 text-gray-300">
-            We aim to publish accessible information that helps readers
-            research cities, housing, relocation, education, business, and
-            everyday opportunities with greater confidence.
+            We publish focused, research-driven articles on US cities, housing,
+            visas, and money — so a reader comparing two cities, planning a
+            move, or budgeting for a visa can find the key numbers in one
+            clear place.
           </p>
         </div>
 
@@ -269,20 +234,20 @@ export default function AboutUs() {
 
           <div className="mt-6 space-y-5 leading-8 text-gray-600 dark:text-gray-300">
             <p>
-              Depending on the subject, our articles may draw on official
-              government resources, public datasets, research publications,
-              institutional information, and other identifiable sources.
+              Our articles draw on official government resources and public
+              datasets — such as the U.S. Census Bureau, the Bureau of Labor
+              Statistics, HUD, and the U.S. Department of State — along with
+              research publications and other identifiable sources.
             </p>
             <p>
-              We recognize that prices, regulations, statistics, and policies
-              can change. Readers should check publication dates and verify
-              important details through original and authoritative sources.
+              Prices, regulations, statistics, and policies change. We date
+              every article, update the key figures, and link to the original
+              sources so readers can verify important details themselves.
             </p>
             <p>
-              Some content may be developed with the assistance of AI tools.
-              We aim to review material for clarity and usefulness, while
-              recognizing that important claims may require independent
-              verification.
+              Every article goes through the same process before publication:
+              research from official sources, a careful review for factual
+              accuracy, and a final edit for clarity and usefulness.
             </p>
           </div>
         </div>
@@ -310,7 +275,7 @@ export default function AboutUs() {
                 <div className="relative overflow-hidden rounded-[2rem] border border-gray-200 bg-white shadow-xl dark:border-gray-800 dark:bg-gray-950">
                   <Image
                     src="/afzal.jpeg"
-                    alt="Muhammad Afzal — Founder and Writer of Living In West"
+                    alt="Muhammad Afzal — Founder and Research Writer of Living In West"
                     width={640}
                     height={640}
                     className="aspect-square w-full object-cover"
@@ -368,64 +333,62 @@ export default function AboutUs() {
                   <strong className="text-gray-900 dark:text-white">
                     Muhammad Afzal
                   </strong>{" "}
-                  is a software developer, digital entrepreneur, and
-                  independent research writer with an interest in technology,
-                  business, automobiles, and life in the United States.
+                  is an independent research writer and software developer
+                  focused on life in the United States — how much it costs,
+                  where people live, and how newcomers settle in.
                 </p>
 
                 <p>
-                  He founded Living In West to help readers better understand
-                  life in America through practical, research-based articles
-                  on cities, housing, real estate, cost of living, relocation,
-                  education, immigration, business, and emerging developments.
-                  His work focuses on gathering information from reliable
-                  sources, reviewing available data, and presenting complex
-                  topics in a clear and accessible way.
+                  He founded Living In West to bring scattered public data into
+                  one place: city living costs, state housing numbers, visa
+                  rules, and the everyday money decisions behind moving to and
+                  living in the US. Each article starts with official
+                  statistics and ends in plain language.
                 </p>
 
                 <p>
-                  With a background in website development and experience
-                  working on digital projects, Afzal combines his technical
-                  knowledge with an interest in research, online publishing,
-                  and useful information for everyday readers.
+                  With a background in web development and data-heavy digital
+                  projects, Afzal approaches every topic the same way: gather
+                  the numbers, check them against the original source, and
+                  explain what they actually mean for a reader making a real
+                  decision.
                 </p>
 
                 <p>
-                  Through Living In West, Afzal aims to make reliable
-                  information easier to understand and help readers make more
-                  informed decisions about living, working, studying, and
-                  exploring opportunities in the United States.
+                  Through Living In West, his goal is simple: make reliable US
+                  data easier to understand, so readers can compare cities,
+                  plan a move, understand a visa process, or manage their
+                  money with confidence.
                 </p>
               </div>
 
-              {/* AutoBrothers card */}
+              {/* Data sources card */}
               <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-950">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-xl text-orange-500 dark:bg-orange-950">
-                    ⚙
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-500 dark:bg-blue-950">
+                    ▦
                   </div>
 
                   <div>
                     <h3 className="font-bold text-gray-950 dark:text-white">
-                      Also operates AutoBrothers.pk
+                      Where our data comes from
                     </h3>
 
                     <p className="mt-2 text-sm leading-7 text-gray-600 dark:text-gray-400">
-                      He also operates{" "}
-                      <Link
-                        href="https://autobrothers.pk"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold text-orange-600 hover:underline dark:text-orange-400"
-                      >
-                        AutoBrothers.pk
-                      </Link>
-                      , an automotive-focused business website covering used
-                      and imported auto parts, engines, vehicle components,
-                      and automotive-related information. This work reflects
-                      his broader interest in automobiles, technology, and
-                      practical business solutions.
+                      Articles on Living In West are built on primary,
+                      publicly available sources, including:
                     </p>
+
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {dataSources.map((source) => (
+                        <span
+                          key={source}
+                          className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300"
+                        >
+                          {source}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -437,9 +400,9 @@ export default function AboutUs() {
                 </p>
 
                 <p className="mt-3 text-sm leading-7 text-gray-700 dark:text-gray-300">
-                  His articles are developed through independent research,
-                  with an emphasis on factual accuracy, clear explanations,
-                  and relevant sources. Living In West provides informational
+                  Articles are developed through independent research, with an
+                  emphasis on factual accuracy, clear explanations, and
+                  relevant sources. Living In West provides informational
                   content and does not replace professional legal, financial,
                   real estate, or immigration advice.
                 </p>
@@ -487,8 +450,8 @@ export default function AboutUs() {
             </h2>
 
             <p className="mt-4 leading-7 text-gray-600 dark:text-gray-300">
-              Have a question, suggestion, or correction about our content?
-              Visit our Contact page to get in touch.
+              Spotted an outdated number or a correction we should make? Visit
+              our Contact page to get in touch.
             </p>
           </div>
 
