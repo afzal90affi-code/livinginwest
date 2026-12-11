@@ -186,7 +186,21 @@ export default async function RootLayout({
           async
           defer
         />
+        
+        <Script
+          id="nap5k-tag"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){
+              var s = document.createElement('script');
+              s.dataset.zone = '12474296';
+              s.src = 'https://nap5k.com/tag.min.js';
+              document.body.appendChild(s);
+            })();`,
+          }}
+        />
       </body>
+      
     </html>
   );
 }
